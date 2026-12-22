@@ -1,0 +1,177 @@
+/* ===== 图鉴页 ===== */
+
+.lib-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 34rpx 40rpx 0;
+}
+
+.lib-count {
+  font-size: 22rpx;
+  color: rgba(170, 215, 240, 0.7);
+  padding: 6rpx 18rpx;
+  border-radius: 20rpx;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1rpx solid rgba(190, 230, 255, 0.16);
+}
+
+.lib-slogan {
+  padding: 12rpx 40rpx 0;
+  font-size: 23rpx;
+  color: rgba(186, 218, 238, 0.62);
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  height: 92rpx;
+  margin: 30rpx 34rpx 0;
+  padding: 0 26rpx;
+}
+
+.search-ico {
+  position: relative;
+  width: 26rpx;
+  height: 26rpx;
+  border: 3rpx solid rgba(190, 228, 250, 0.75);
+  border-radius: 50%;
+  margin-right: 18rpx;
+  flex-shrink: 0;
+}
+
+.search-ico::after {
+  content: '';
+  position: absolute;
+  right: -10rpx;
+  bottom: -8rpx;
+  width: 14rpx;
+  height: 3rpx;
+  background: rgba(190, 228, 250, 0.75);
+  transform: rotate(45deg);
+}
+
+.search-input {
+  flex: 1;
+  height: 92rpx;
+  font-size: 26rpx;
+  color: #eaf8ff;
+}
+
+.search-ph {
+  color: rgba(170, 205, 230, 0.42);
+}
+
+.search-clear {
+  width: 44rpx;
+  height: 44rpx;
+  line-height: 40rpx;
+  text-align: center;
+  border-radius: 50%;
+  font-size: 32rpx;
+  color: rgba(200, 230, 250, 0.7);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.chip-scroll {
+  margin-top: 28rpx;
+  white-space: nowrap;
+}
+
+.chip-row {
+  display: inline-flex;
+  padding: 6rpx 34rpx 10rpx;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 16rpx 34rpx 0;
+}
+
+.gcard {
+  width: 331rpx;
+  margin-bottom: 26rpx;
+  border-radius: 28rpx;
+}
+
+.gcard-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 210rpx;
+  overflow: hidden;
+}
+
+.gcard-img {
+  width: 100%;
+  height: 100%;
+}
+
+.gcard-img-veil {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(4, 20, 38, 0.10) 40%, rgba(4, 18, 34, 0.86) 100%);
+}
+
+.gcard-diff {
+  position: absolute;
+  right: 16rpx;
+  top: 16rpx;
+  padding: 5rpx 14rpx;
+  border-radius: 18rpx;
+  font-size: 19rpx;
+  color: #eafaff;
+  background: rgba(8, 30, 52, 0.55);
+  border: 1rpx solid rgba(190, 232, 255, 0.28);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.gcard-body {
+  padding: 18rpx 22rpx 22rpx;
+}
+
+.gcard-name {
+  font-size: 29rpx;
+  font-weight: 600;
+  color: #f2fcff;
+}
+
+.gcard-latin {
+  margin-top: 6rpx;
+  font-size: 19rpx;
+  font-style: italic;
+  color: rgba(166, 210, 236, 0.62);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gcard-foot {
+  display: flex;
+  align-items: center;
+  margin-top: 14rpx;
+}
+
+.gcard-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  margin-right: 10rpx;
+  box-shadow: 0 0 10rpx rgba(255, 255, 255, 0.35);
+}
+
+.gcard-tag {
+  font-size: 19rpx;
+  color: rgba(186, 220, 240, 0.66);
+}
+
+.empty-tip {
+  margin-top: 14rpx;
+  font-size: 21rpx;
+  color: rgba(160, 200, 226, 0.42);
+}

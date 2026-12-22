@@ -1,0 +1,14 @@
+<view class="tb-wrap">
+  <view class="tb-bar">
+    <view
+      class="tb-item {{selected === index ? 'on' : ''}}"
+      wx:for="{{list}}"
+      wx:key="pagePath"
+      data-index="{{index}}"
+      bindtap="onTap"
+    >
+      <view class="tb-dot"></view>
+      <text class="tb-text">{{item.text}}</text>
+    </view>
+  </view>
+</view>

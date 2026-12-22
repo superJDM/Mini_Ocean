@@ -1,0 +1,64 @@
+.tb-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+  padding: 0 40rpx calc(18rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+.tb-bar {
+  display: flex;
+  align-items: center;
+  height: 108rpx;
+  border-radius: 54rpx;
+  padding: 0 14rpx;
+  background: rgba(6, 26, 46, 0.58);
+  border: 1rpx solid rgba(190, 230, 255, 0.20);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  box-shadow: 0 18rpx 44rpx rgba(1, 8, 18, 0.48), inset 0 1rpx 0 rgba(255, 255, 255, 0.18);
+}
+
+.tb-item {
+  position: relative;
+  flex: 1;
+  height: 82rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 41rpx;
+  transition: background 0.25s ease;
+}
+
+.tb-text {
+  font-size: 27rpx;
+  color: rgba(186, 219, 240, 0.72);
+  letter-spacing: 2rpx;
+  line-height: 82rpx;
+}
+
+.tb-dot {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  margin-right: 12rpx;
+  background: rgba(150, 200, 230, 0.45);
+}
+
+.tb-item.on {
+  background: linear-gradient(135deg, rgba(146, 236, 255, 0.24), rgba(72, 158, 255, 0.20));
+  border: 1rpx solid rgba(160, 232, 255, 0.34);
+  box-shadow: inset 0 1rpx 0 rgba(255, 255, 255, 0.28);
+}
+
+.tb-item.on .tb-text {
+  color: #eafcff;
+  font-weight: 600;
+}
+
+.tb-item.on .tb-dot {
+  background: #7fe6ff;
+  box-shadow: 0 0 12rpx #4fd6ff;
+}

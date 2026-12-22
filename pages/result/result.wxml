@@ -1,0 +1,141 @@
+<view class="bgwrap">
+  <image class="bg-img" src="/assets/bg-deep.jpg" mode="aspectFill"></image>
+  <view class="bg-veil"></view>
+</view>
+
+<canvas type="2d" id="probe" class="probe"></canvas>
+
+<view class="nav-fixed glass-nav" style="padding-top: {{statusBarHeight}}px;">
+  <view class="nav" style="height: {{navBarHeight}}px;">
+    <view class="nav-back" bindtap="goBack"><view class="nav-back-arrow"></view></view>
+    <view class="nav-title">识别结果</view>
+    <view class="nav-back nav-ghost"></view>
+  </view>
+</view>
+
+<view class="page-body" style="padding-top: {{statusBarHeight + navBarHeight}}px;">
+
+  <!-- 照片 -->
+  <view class="shot glass">
+    <image class="shot-img" src="{{src}}" mode="aspectFill"></image>
+    <view class="shot-veil"></view>
+    <view class="frame">
+      <view class="corner c-tl"></view>
+      <view class="corner c-tr"></view>
+      <view class="corner c-bl"></view>
+      <view class="corner c-br"></view>
+    </view>
+    <view class="scan" wx:if="{{analyzing}}">
+      <view class="scan-line"></view>
+    </view>
+    <view class="shot-tag" wx:if="{{!analyzing}}">
+      <view class="shot-tag-dot"></view>
+      <text>画面特征已提取</text>
+    </view>
+  </view>
+
+  <!-- 分析中 -->
+  <view class="analyzing glass" wx:if="{{analyzing}}">
+    <view class="load-dots">
+      <view class="ldot"></view>
+      <view class="ldot ldot-2"></view>
+      <view class="ldot ldot-3"></view>
+    </view>
+    <view class="an-title">{{progressText}}</view>
+    <view class="an-sub">正在把照片的色相、饱和度与蓝调占比，与本地图鉴逐条比对</view>
+  </view>
+
+  <block wx:if="{{!analyzing && main}}">
+    <!-- 主结果 -->
+    <view class="main-card glass rise" bindtap="openMainDetail">
+      <view class="glass-sheen"></view>
+      <view class="main-head">
+        <view class="ring" style="background: conic-gradient(#8ef0ff 0deg, #57c8ff {{main.confidence * 3.6}}deg, rgba(255,255,255,0.09) {{main.confidence * 3.6}}deg);">
+          <view class="ring-inner">
+            <text class="ring-num">{{main.confidence}}%</text>
+            <text class="ring-label">匹配度</text>
+          </view>
+        </view>
+        <view class="main-info">
+          <view class="main-badge">{{main.groupName}}</view>
+          <view class="main-name">{{main.name}}</view>
+          <view class="main-latin">{{main.latin}}</view>
+          <view class="main-alias">{{main.alias}}</view>
+        </view>
+        <image class="main-img" src="{{main.img}}" mode="aspectFill"></image>
+      </view>
+
+      <view class="main-tags">
+        <view class="tag-pill" wx:for="{{main.tags}}" wx:key="*this">{{item}}</view>
+      </view>
+
+      <view class="main-go">
+        <text>查看完整图鉴</text>
+        <view class="arrow-right"></view>
+      </view>
+    </view>
+
+    <!-- 候选 -->
+    <block wx:if="{{others.length}}">
+      <view class="section-head2">
+        <text class="t-title">其它可能</text>
+        <text class="t-mini">CANDIDATES</text>
+      </view>
+      <view class="cand glass">
+        <view class="glass-sheen"></view>
+        <view
+          class="cand-row {{index === others.length - 1 ? 'row-end' : ''}}"
+          wx:for="{{others}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="openDetail"
+        >
+          <image class="cand-img" src="{{item.img}}" mode="aspectFill"></image>
+          <view class="cand-info">
+            <view class="cand-name">{{item.name}}</view>
+            <view class="cand-latin">{{item.latin}}</view>
+          </view>
+          <view class="cand-meter">
+            <view class="cand-bar-bg">
+              <view class="cand-bar" style="width: {{item.confidence}}%"></view>
+            </view>
+          </view>
+          <text class="cand-num">{{item.confidence}}%</text>
+        </view>
+      </view>
+    </block>
+
+    <!-- 提示 -->
+    <view class="hint glass-soft" wx:if="{{hint}}">
+      <view class="hint-dot"></view>
+      <text class="hint-txt">{{hint}}</text>
+    </view>
+
+    <!-- 画面特征 -->
+    <view class="section-head2">
+      <text class="t-title">画面特征</text>
+      <text class="t-mini">FEATURES</text>
+    </view>
+    <view class="feat-row">
+      <view class="feat glass-soft {{index === featureTags.length - 1 ? 'feat-end' : ''}}" wx:for="{{featureTags}}" wx:key="k">
+        <view class="feat-k">{{item.k}}</view>
+        <view class="feat-v">{{item.v}}</view>
+      </view>
+    </view>
+    <view class="method">{{methodNote}}</view>
+
+    <!-- 操作 -->
+    <view class="btn-main act-btn" bindtap="pickAgain">
+      <view class="ico-cam"><view class="ico-cam-lens"></view></view>
+      <text class="act-label">再拍一张</text>
+    </view>
+    <view class="btn-ghost act-ghost" bindtap="goBack">回到首页</view>
+
+    <view class="foot-note">
+      <view>识别基于画面色彩的统计特征，同一物种在不同灯光下结果可能不同。</view>
+      <view>如需准确鉴定，请结合骨骼形态、触手数量与水螅体结构判断。</view>
+    </view>
+  </block>
+
+  <view class="bottom-space"></view>
+</view>

@@ -1,0 +1,235 @@
+/* ===== 我的 ===== */
+
+.mine-head {
+  padding: 34rpx 40rpx 0;
+}
+
+.mine-sub {
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  color: rgba(186, 218, 238, 0.62);
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  margin: 30rpx 34rpx 0;
+  padding: 34rpx 20rpx;
+}
+
+.stat {
+  position: relative;
+  flex: 1;
+  text-align: center;
+}
+
+.stat-num {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #eafcff;
+}
+
+.stat-k {
+  margin-top: 8rpx;
+  font-size: 19rpx;
+  color: rgba(168, 208, 234, 0.62);
+  letter-spacing: 1rpx;
+}
+
+.stat-line {
+  width: 1rpx;
+  height: 56rpx;
+  background: rgba(190, 230, 255, 0.14);
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 44rpx 40rpx 20rpx;
+}
+
+/* 收藏 */
+.fav-scroll {
+  white-space: nowrap;
+}
+
+.fav-row {
+  display: inline-flex;
+  padding: 2rpx 34rpx 8rpx;
+}
+
+.fav-card {
+  width: 220rpx;
+  margin-right: 20rpx;
+  border-radius: 24rpx;
+}
+
+.fav-img {
+  width: 100%;
+  height: 140rpx;
+}
+
+.fav-body {
+  padding: 14rpx 18rpx 18rpx;
+}
+
+.fav-name {
+  font-size: 25rpx;
+  font-weight: 600;
+  color: #f0fbff;
+}
+
+.fav-latin {
+  margin-top: 4rpx;
+  font-size: 17rpx;
+  font-style: italic;
+  color: rgba(160, 205, 232, 0.58);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fav-empty {
+  margin: 0 34rpx;
+  padding: 36rpx 28rpx;
+  text-align: center;
+}
+
+.fav-empty-t {
+  font-size: 25rpx;
+  color: rgba(222, 242, 255, 0.8);
+}
+
+.fav-empty-s {
+  margin-top: 10rpx;
+  font-size: 20rpx;
+  color: rgba(160, 200, 226, 0.5);
+}
+
+/* 识别记录 */
+.his-list {
+  margin: 0 34rpx;
+  padding: 6rpx 20rpx 6rpx 28rpx;
+}
+
+.his-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-bottom: 1rpx solid rgba(190, 230, 255, 0.10);
+}
+
+.his-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 22rpx 0;
+  min-width: 0;
+}
+
+.his-img {
+  width: 92rpx;
+  height: 92rpx;
+  border-radius: 20rpx;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.his-info {
+  flex: 1;
+  margin-left: 20rpx;
+  min-width: 0;
+}
+
+.his-name {
+  font-size: 27rpx;
+  font-weight: 600;
+  color: #eefaff;
+}
+
+.his-meta {
+  margin-top: 8rpx;
+  display: flex;
+  align-items: baseline;
+}
+
+.his-latin {
+  font-size: 18rpx;
+  font-style: italic;
+  color: rgba(160, 205, 232, 0.55);
+  max-width: 240rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.his-time {
+  margin-left: 16rpx;
+  font-size: 18rpx;
+  color: rgba(160, 200, 226, 0.45);
+}
+
+.his-match {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #7fe6ff;
+  margin-left: 12rpx;
+}
+
+.his-del {
+  width: 56rpx;
+  height: 56rpx;
+  line-height: 50rpx;
+  text-align: center;
+  border-radius: 50%;
+  margin-left: 12rpx;
+  font-size: 30rpx;
+  color: rgba(190, 220, 240, 0.45);
+  flex-shrink: 0;
+}
+
+.his-del:active {
+  background: rgba(255, 123, 138, 0.16);
+  color: #ff9aa6;
+}
+
+/* 关于 */
+.about {
+  margin: 0 34rpx;
+  padding: 8rpx 28rpx;
+}
+
+.about-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid rgba(190, 230, 255, 0.10);
+}
+
+.about-k {
+  width: 150rpx;
+  font-size: 22rpx;
+  color: rgba(168, 208, 234, 0.66);
+  flex-shrink: 0;
+}
+
+.about-v {
+  flex: 1;
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: rgba(224, 242, 255, 0.82);
+}
+
+.foot-note {
+  margin-top: 50rpx;
+  text-align: center;
+  font-size: 19rpx;
+  line-height: 1.9;
+  color: rgba(150, 195, 222, 0.42);
+}
+
+.empty-tip {
+  margin-top: 14rpx;
+  font-size: 22rpx;
+  color: #8fd8ff;
+}

@@ -1,0 +1,131 @@
+<view class="bgwrap">
+  <image class="bg-img" src="/assets/bg-deep.jpg" mode="aspectFill"></image>
+  <view class="bg-veil"></view>
+</view>
+
+<!-- 导航 -->
+<view class="nav-fixed glass-nav" style="padding-top: {{statusBarHeight}}px;">
+  <view class="nav" style="height: {{navBarHeight}}px;">
+    <view class="nav-back" bindtap="goBack"><view class="nav-back-arrow"></view></view>
+    <view class="nav-title">{{item ? item.name : '详情'}}</view>
+    <view class="nav-back nav-fav {{fav ? 'nav-fav-on' : ''}}" bindtap="toggleFav">
+      <view class="ico-star"></view>
+    </view>
+  </view>
+</view>
+
+<view class="page-body" style="padding-top: {{statusBarHeight + navBarHeight}}px;">
+
+  <block wx:if="{{item}}">
+    <!-- 头图 -->
+    <view class="hero-wrap">
+      <image class="hero-img" src="{{item.img}}" mode="aspectFill"></image>
+      <view class="hero-veil"></view>
+      <view class="hero-txt">
+        <view class="hero-tags">
+          <view class="badge">{{item.groupName}}</view>
+          <view class="badge badge-warm">{{item.difficulty}}</view>
+        </view>
+        <view class="hero-name">{{item.name}}</view>
+        <view class="hero-alias">{{item.alias}}</view>
+        <view class="hero-latin">{{item.latin}}</view>
+      </view>
+    </view>
+
+    <view class="page-pad">
+      <!-- 简介 -->
+      <view class="glass intro-card rise">
+        <view class="glass-sheen"></view>
+        <view class="intro-text">{{item.desc}}</view>
+        <view class="intro-tags">
+          <view class="tag-pill" wx:for="{{item.tags}}" wx:key="*this">{{item}}</view>
+        </view>
+      </view>
+
+      <!-- 参数 -->
+      <view class="section-head2">
+        <text class="t-title">关键参数</text>
+        <text class="t-mini">PARAMETERS</text>
+      </view>
+      <view class="param-grid">
+        <view class="param glass-soft" wx:for="{{params}}" wx:key="k">
+          <view class="param-k">{{item.k}}</view>
+          <view class="param-v">{{item.v}}</view>
+        </view>
+      </view>
+
+      <!-- 补充信息 -->
+      <view class="extra glass-soft" wx:if="{{extras.length}}">
+        <view class="extra-row {{index === extras.length - 1 ? 'row-end' : ''}}" wx:for="{{extras}}" wx:key="k">
+          <view class="extra-k">{{item.k}}</view>
+          <view class="extra-v">{{item.v}}</view>
+        </view>
+      </view>
+
+      <!-- 饲养要点 -->
+      <view class="section-head2">
+        <text class="t-title">饲养要点</text>
+        <text class="t-mini">CARE NOTES</text>
+      </view>
+      <view class="tips glass">
+        <view class="glass-sheen"></view>
+        <view class="tip-row {{index === item.tips.length - 1 ? 'row-end' : ''}}" wx:for="{{item.tips}}" wx:key="*this">
+          <view class="tip-no">{{index + 1}}</view>
+          <view class="tip-txt">{{item}}</view>
+        </view>
+      </view>
+
+      <!-- 品系 -->
+      <block wx:if="{{item.morphs}}">
+        <view class="section-head2">
+          <text class="t-title">热门品系</text>
+          <text class="t-mini">MORPHS</text>
+        </view>
+        <view class="morph-grid">
+          <view class="morph glass-soft" wx:for="{{item.morphs}}" wx:key="name">
+            <view class="morph-dot" style="background: {{item.color}}; box-shadow: 0 0 22rpx {{item.color}};"></view>
+            <view class="morph-name">{{item.name}}</view>
+          </view>
+        </view>
+        <view class="morph-note">同一种钮扣珊瑚会因光照与品系不同呈现完全不同的颜色，分品系只是玩家习惯叫法，并非分类学单元。</view>
+      </block>
+
+      <!-- 相似物种 -->
+      <block wx:if="{{similar.length}}">
+        <view class="section-head2">
+          <text class="t-title">容易混淆</text>
+          <text class="t-mini">LOOK-ALIKES</text>
+        </view>
+        <scroll-view class="sim-scroll" scroll-x="true" show-scrollbar="false" enhanced="true">
+          <view class="sim-row">
+            <view class="sim-card glass" wx:for="{{similar}}" wx:key="id" data-id="{{item.id}}" bindtap="goSimilar">
+              <image class="sim-img" src="{{item.img}}" mode="aspectFill"></image>
+              <view class="sim-body">
+                <view class="sim-name">{{item.name}}</view>
+                <view class="sim-latin">{{item.latin}}</view>
+              </view>
+            </view>
+          </view>
+        </scroll-view>
+      </block>
+    </view>
+
+    <view class="bottom-space"></view>
+
+    <!-- 底部操作 -->
+    <view class="bar-fixed">
+      <view class="bar glass-nav">
+        <view class="bar-fav {{fav ? 'bar-fav-on' : ''}}" bindtap="toggleFav">
+          <view class="ico-star"></view>
+          <text class="bar-fav-txt">{{fav ? '已收藏' : '收藏'}}</text>
+        </view>
+        <view class="btn-main bar-btn" bindtap="goShoot">
+          <view class="ico-cam"><view class="ico-cam-lens"></view></view>
+          <text class="bar-btn-txt">拍一张对比</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view class="empty" wx:elif="{{missing}}">没有找到这个物种</view>
+</view>

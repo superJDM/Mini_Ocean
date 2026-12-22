@@ -1,0 +1,34 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/library/library",
+    "pages/mine/mine",
+    "pages/result/result",
+    "pages/detail/detail"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundColor": "#031020",
+    "backgroundTextStyle": "light",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "礁语"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#8fb6d4",
+    "selectedColor": "#7fe6ff",
+    "backgroundColor": "#04182c",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "识别" },
+      { "pagePath": "pages/library/library", "text": "图鉴" },
+      { "pagePath": "pages/mine/mine", "text": "我的" }
+    ]
+  },
+  "networkTimeout": {
+    "request": 20000
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

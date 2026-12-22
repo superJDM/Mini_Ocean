@@ -1,0 +1,116 @@
+<view class="bgwrap">
+  <image class="bg-img" src="/assets/bg-deep.jpg" mode="aspectFill"></image>
+  <view class="bg-veil"></view>
+  <view class="bg-aurora bg-aurora-b"></view>
+</view>
+
+<view class="page-body">
+  <view style="height: {{statusBarHeight}}px;"></view>
+
+  <view class="mine-head">
+    <view class="t-title">我的</view>
+    <view class="mine-sub">记录每一次入缸的惊喜</view>
+  </view>
+
+  <!-- 统计 -->
+  <view class="stat-card glass rise">
+    <view class="glass-sheen"></view>
+    <view class="stat">
+      <view class="stat-num">{{history.length}}</view>
+      <view class="stat-k">识别记录</view>
+    </view>
+    <view class="stat-line"></view>
+    <view class="stat">
+      <view class="stat-num">{{favCount}}</view>
+      <view class="stat-k">收藏物种</view>
+    </view>
+    <view class="stat-line"></view>
+    <view class="stat">
+      <view class="stat-num">100%</view>
+      <view class="stat-k">本地处理</view>
+    </view>
+  </view>
+
+  <!-- 收藏 -->
+  <view class="section-head">
+    <text class="t-title">收藏</text>
+    <text class="t-mini" bindtap="goLibrary">去图鉴 ›</text>
+  </view>
+
+  <scroll-view class="fav-scroll" scroll-x="true" show-scrollbar="false" enhanced="true" wx:if="{{favorites.length}}">
+    <view class="fav-row">
+      <view class="fav-card glass" wx:for="{{favorites}}" wx:key="id" data-id="{{item.id}}" bindtap="openSpecies">
+        <image class="fav-img" src="{{item.img}}" mode="aspectFill"></image>
+        <view class="fav-body">
+          <view class="fav-name">{{item.name}}</view>
+          <view class="fav-latin">{{item.latin}}</view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="fav-empty glass-soft" wx:else bindtap="goLibrary">
+    <view class="fav-empty-t">还没有收藏</view>
+    <view class="fav-empty-s">在图鉴里点星标，常看常新</view>
+  </view>
+
+  <!-- 识别记录 -->
+  <view class="section-head">
+    <text class="t-title">识别记录</text>
+    <text class="t-mini" wx:if="{{history.length}}" bindtap="clearAll">清空</text>
+  </view>
+
+  <view class="his-list glass" wx:if="{{history.length}}">
+    <view class="glass-sheen"></view>
+    <view class="his-row" wx:for="{{history}}" wx:key="id">
+      <view class="his-main" data-id="{{item.speciesId}}" bindtap="openSpecies">
+        <image class="his-img" src="{{item.path}}" mode="aspectFill"></image>
+        <view class="his-info">
+          <view class="his-name">{{item.name}}</view>
+          <view class="his-meta">
+            <text class="his-latin">{{item.latin}}</text>
+            <text class="his-time">{{item.time}}</text>
+          </view>
+        </view>
+        <view class="his-match">{{item.match}}%</view>
+      </view>
+      <view class="his-del" data-id="{{item.id}}" catchtap="removeOne">×</view>
+    </view>
+  </view>
+
+  <view class="empty" wx:else>
+    <view>还没有识别记录</view>
+    <view class="empty-tip" bindtap="goShoot">去拍第一张 ›</view>
+  </view>
+
+  <!-- 关于 -->
+  <view class="section-head">
+    <text class="t-title">关于</text>
+    <text class="t-mini">ABOUT</text>
+  </view>
+  <view class="about glass-soft">
+    <view class="about-row">
+      <text class="about-k">识别引擎</text>
+      <text class="about-v">本地色彩特征匹配（演示版）</text>
+    </view>
+    <view class="about-row">
+      <text class="about-k">物种库</text>
+      <text class="about-v">珊瑚 / 海葵 / 海水鱼 22 种</text>
+    </view>
+    <view class="about-row">
+      <text class="about-k">数据去向</text>
+      <text class="about-v">照片与记录仅存本机，不上传</text>
+    </view>
+    <view class="about-row row-end">
+      <text class="about-k">免责声明</text>
+      <text class="about-v">结果仅供饲养参考，不作物种鉴定依据</text>
+    </view>
+  </view>
+
+  <view class="foot-note">
+    <view>礁语 ReefLens · v1.0</view>
+    <view>为每一个认真养缸的人做的</view>
+  </view>
+
+  <view class="tabbar-space"></view>
+</view>

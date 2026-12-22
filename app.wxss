@@ -1,0 +1,356 @@
+/* ========== 礁语 ReefLens · 全局视觉系统 ========== */
+/* 主色：深海渐变蓝 / 玻璃拟态 */
+
+page {
+  background-color: #031020;
+  color: #eaf6ff;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+view, text, scroll-view, image, input {
+  box-sizing: border-box;
+}
+
+/* ---------- 全屏背景层 ---------- */
+.bgwrap {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  overflow: hidden;
+  background: #031020;
+}
+
+.bg-img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.bg-veil {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg,
+    rgba(3, 14, 28, 0.55) 0%,
+    rgba(4, 26, 48, 0.28) 38%,
+    rgba(3, 16, 32, 0.72) 100%);
+}
+
+.bg-aurora {
+  position: absolute;
+  width: 620rpx;
+  height: 620rpx;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.5;
+}
+
+.bg-aurora-a {
+  left: -180rpx;
+  top: 180rpx;
+  background: radial-gradient(circle, rgba(64, 196, 255, 0.55), rgba(64, 196, 255, 0) 70%);
+}
+
+.bg-aurora-b {
+  right: -220rpx;
+  top: 720rpx;
+  background: radial-gradient(circle, rgba(88, 124, 255, 0.45), rgba(88, 124, 255, 0) 70%);
+}
+
+/* ---------- 玻璃拟态 ---------- */
+.glass {
+  position: relative;
+  background: rgba(255, 255, 255, 0.085);
+  border: 1rpx solid rgba(196, 232, 255, 0.20);
+  border-radius: 32rpx;
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  box-shadow:
+    0 16rpx 44rpx rgba(2, 12, 26, 0.42),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.20);
+  overflow: hidden;
+}
+
+.glass-soft {
+  background: rgba(255, 255, 255, 0.055);
+  border: 1rpx solid rgba(196, 232, 255, 0.14);
+  border-radius: 26rpx;
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: inset 0 1rpx 0 rgba(255, 255, 255, 0.14);
+}
+
+.glass-nav {
+  position: relative;
+  background: rgba(6, 24, 44, 0.52);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+  border-bottom: 1rpx solid rgba(196, 232, 255, 0.12);
+}
+
+.glass-sheen {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 60%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+/* ---------- 文字 ---------- */
+.t-hero {
+  font-size: 58rpx;
+  line-height: 1.22;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+  color: #f2fbff;
+}
+
+.t-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #f2fbff;
+}
+
+.t-sub {
+  font-size: 26rpx;
+  color: rgba(198, 226, 245, 0.72);
+  line-height: 1.6;
+}
+
+.t-mini {
+  font-size: 22rpx;
+  color: rgba(178, 212, 236, 0.60);
+  letter-spacing: 0.5rpx;
+}
+
+.t-grad {
+  background-image: linear-gradient(96deg, #8ef0ff 0%, #4cc9ff 42%, #7f9dff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.t-latin {
+  font-size: 22rpx;
+  color: rgba(160, 214, 240, 0.66);
+  font-style: italic;
+  letter-spacing: 0.5rpx;
+}
+
+/* ---------- 布局 ---------- */
+.page-body {
+  position: relative;
+  z-index: 1;
+}
+
+.page-pad {
+  padding: 0 34rpx;
+}
+
+.tabbar-space {
+  height: 190rpx;
+}
+
+/* ---------- 标签 ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 68rpx;
+  padding: 0 30rpx;
+  margin-right: 16rpx;
+  border-radius: 34rpx;
+  font-size: 25rpx;
+  color: rgba(206, 233, 250, 0.80);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1rpx solid rgba(196, 232, 255, 0.16);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  white-space: nowrap;
+}
+
+.chip-on {
+  color: #04202f;
+  font-weight: 600;
+  background-image: linear-gradient(135deg, #9beeff 0%, #4fc3ff 100%);
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 8rpx 22rpx rgba(63, 190, 255, 0.35);
+}
+
+.badge {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 20rpx;
+  color: #a9e7ff;
+  background: rgba(88, 200, 255, 0.14);
+  border: 1rpx solid rgba(140, 226, 255, 0.28);
+}
+
+.badge-warm {
+  color: #ffd7a8;
+  background: rgba(255, 176, 86, 0.14);
+  border-color: rgba(255, 196, 120, 0.30);
+}
+
+/* ---------- 按钮 ---------- */
+.btn-main {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 108rpx;
+  border-radius: 54rpx;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #02222f;
+  background-image: linear-gradient(118deg, #c7f7ff 0%, #6fdcff 34%, #3aa7ff 100%);
+  box-shadow: 0 16rpx 40rpx rgba(48, 172, 255, 0.42), inset 0 2rpx 0 rgba(255, 255, 255, 0.75);
+  letter-spacing: 2rpx;
+}
+
+.btn-main:active {
+  transform: scale(0.98);
+  opacity: 0.94;
+}
+
+.btn-ghost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100rpx;
+  border-radius: 50rpx;
+  font-size: 29rpx;
+  color: #d7f0ff;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1rpx solid rgba(180, 226, 255, 0.22);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.btn-ghost:active {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- 自定义导航 ---------- */
+.nav {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  padding: 0 30rpx;
+}
+
+.nav-back {
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1rpx solid rgba(196, 232, 255, 0.18);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.nav-back-arrow {
+  width: 18rpx;
+  height: 18rpx;
+  border-left: 3rpx solid #cfeeff;
+  border-bottom: 3rpx solid #cfeeff;
+  transform: rotate(45deg);
+  margin-left: 6rpx;
+}
+
+.nav-title {
+  flex: 1;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #eaf8ff;
+  letter-spacing: 2rpx;
+}
+
+/* ---------- 分隔 / 空态 ---------- */
+.hr {
+  height: 1rpx;
+  background: linear-gradient(90deg, rgba(180, 226, 255, 0), rgba(180, 226, 255, 0.22), rgba(180, 226, 255, 0));
+}
+
+.empty {
+  padding: 80rpx 0;
+  text-align: center;
+  color: rgba(178, 212, 236, 0.55);
+  font-size: 26rpx;
+}
+
+/* 列表末项去分割线（WXSS 不支持 :last-child，用类名标记） */
+.row-end {
+  border-bottom: none !important;
+}
+
+/* ---------- 通用图标（纯 CSS 绘制） ---------- */
+.ico-cam {
+  position: relative;
+  width: 38rpx;
+  height: 28rpx;
+  border: 3rpx solid #052b3a;
+  border-radius: 9rpx;
+  flex-shrink: 0;
+}
+
+.ico-cam-lens {
+  position: absolute;
+  left: 11rpx;
+  top: 6rpx;
+  width: 11rpx;
+  height: 11rpx;
+  border: 3rpx solid #052b3a;
+  border-radius: 50%;
+}
+
+.ico-album {
+  position: relative;
+  width: 32rpx;
+  height: 32rpx;
+  border: 3rpx solid rgba(215, 240, 255, 0.85);
+  border-radius: 8rpx;
+  overflow: hidden;
+  margin-right: 14rpx;
+  flex-shrink: 0;
+}
+
+.ico-album-mount {
+  position: absolute;
+  left: 4rpx;
+  bottom: 3rpx;
+  width: 22rpx;
+  height: 14rpx;
+  background: rgba(215, 240, 255, 0.85);
+  clip-path: polygon(0% 100%, 38% 20%, 62% 62%, 78% 42%, 100% 100%);
+}
+
+/* ---------- 入场动画 ---------- */
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(28rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.rise {
+  animation: riseIn 0.5s cubic-bezier(0.22, 0.85, 0.28, 1) both;
+}
+
+.rise-2 { animation-delay: 0.06s; }
+.rise-3 { animation-delay: 0.12s; }
+.rise-4 { animation-delay: 0.18s; }
+.rise-5 { animation-delay: 0.24s; }

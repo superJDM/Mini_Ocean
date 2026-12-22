@@ -1,0 +1,74 @@
+<view class="bgwrap">
+  <image class="bg-img" src="/assets/bg-deep.jpg" mode="aspectFill"></image>
+  <view class="bg-veil"></view>
+  <view class="bg-aurora bg-aurora-a"></view>
+</view>
+
+<view class="page-body">
+  <view style="height: {{statusBarHeight}}px;"></view>
+
+  <view class="lib-head">
+    <view class="t-title">图鉴</view>
+    <view class="lib-count">{{count}} 种</view>
+  </view>
+  <view class="lib-slogan">珊瑚 · 海葵 · 海水鱼，参数与饲养要点都在这</view>
+
+  <!-- 搜索 -->
+  <view class="search glass-soft">
+    <view class="search-ico"></view>
+    <input
+      class="search-input"
+      value="{{keyword}}"
+      placeholder="搜名字 / 拉丁名 / 特征"
+      placeholder-class="search-ph"
+      confirm-type="search"
+      bindinput="onSearch"
+    />
+    <view class="search-clear" wx:if="{{keyword}}" bindtap="clearSearch">×</view>
+  </view>
+
+  <!-- 分类 -->
+  <scroll-view class="chip-scroll" scroll-x="true" show-scrollbar="false" enhanced="true">
+    <view class="chip-row">
+      <view
+        class="chip {{activeGroup === item.key ? 'chip-on' : ''}}"
+        wx:for="{{groups}}"
+        wx:key="key"
+        data-key="{{item.key}}"
+        bindtap="onChip"
+      >{{item.name}}</view>
+    </view>
+  </scroll-view>
+
+  <!-- 网格 -->
+  <view class="grid" wx:if="{{list.length}}">
+    <view
+      class="gcard glass"
+      wx:for="{{list}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="goDetail"
+    >
+      <view class="gcard-img-wrap">
+        <image class="gcard-img" src="{{item.img}}" mode="aspectFill"></image>
+        <view class="gcard-img-veil"></view>
+        <view class="gcard-diff">{{item.difficulty}}</view>
+      </view>
+      <view class="gcard-body">
+        <view class="gcard-name">{{item.name}}</view>
+        <view class="gcard-latin">{{item.latin}}</view>
+        <view class="gcard-foot">
+          <view class="gcard-dot" style="background: {{item.color}}"></view>
+          <text class="gcard-tag">{{item.groupName}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:else>
+    <view>没有匹配的物种</view>
+    <view class="empty-tip">换个关键词，或切到「全部」再找找</view>
+  </view>
+
+  <view class="tabbar-space"></view>
+</view>

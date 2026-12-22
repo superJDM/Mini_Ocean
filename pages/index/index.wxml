@@ -1,0 +1,134 @@
+<view class="bgwrap">
+  <image class="bg-img" src="/assets/bg-deep.jpg" mode="aspectFill"></image>
+  <view class="bg-veil"></view>
+  <view class="bg-aurora bg-aurora-a"></view>
+  <view class="bg-aurora bg-aurora-b"></view>
+</view>
+
+<view class="page-body">
+
+  <view style="height: {{statusBarHeight}}px;"></view>
+
+  <!-- 品牌行 -->
+  <view class="brand-row">
+    <view class="brand-mark">
+      <view class="brand-ring"></view>
+      <view class="brand-dot"></view>
+    </view>
+    <view class="brand-text">
+      <view class="brand-name">礁语</view>
+      <view class="brand-sub">REEF LENS</view>
+    </view>
+    <view class="brand-tag">{{total}} 种 · 本地库</view>
+  </view>
+
+  <!-- 主视觉 -->
+  <view class="hero glass rise">
+    <view class="glass-sheen"></view>
+    <view class="hero-halo"></view>
+
+    <view class="hero-badge">
+      <view class="dot-live"></view>
+      <text>本地识别 · 照片不上传</text>
+    </view>
+
+    <view class="hero-title">
+      拍一张，
+      <text class="t-grad">认出它</text>
+      是谁
+    </view>
+
+    <view class="hero-desc">
+      <view>珊瑚、海水鱼、钮扣珊瑚品系——</view>
+      <view>对着缸里那一簇按下快门，顺手告诉你该怎么养。</view>
+    </view>
+
+    <view class="btn-main hero-btn" bindtap="takePhoto">
+      <view class="ico-cam"><view class="ico-cam-lens"></view></view>
+      <text class="btn-label">拍照识别</text>
+    </view>
+
+    <view class="btn-ghost hero-sub-btn" bindtap="pickAlbum">
+      <view class="ico-album"><view class="ico-album-mount"></view></view>
+      <text>从相册里挑一张</text>
+    </view>
+
+    <view class="hero-foot">演示版引擎：基于画面色彩特征的本地匹配，非专业物种鉴定</view>
+  </view>
+
+  <!-- 重点专区：钮扣珊瑚 -->
+  <view class="section-head rise rise-2">
+    <text class="t-title">重点专区</text>
+    <text class="t-mini">ZOANTHIDS</text>
+  </view>
+
+  <view class="zo-card glass rise rise-2" bindtap="goZoanthid">
+    <view class="glass-sheen"></view>
+    <view class="zo-glow"></view>
+    <view class="zo-main">
+      <view class="zo-title">钮扣珊瑚</view>
+      <view class="zo-sub">10 个热门品系色卡 · 显色 / 光照 / 毒性一次看懂</view>
+      <view class="zo-dots">
+        <view class="zo-dot" wx:for="{{morphColors}}" wx:key="*this" style="background: {{item}}"></view>
+        <text class="zo-more">10 品系</text>
+      </view>
+    </view>
+    <view class="arrow-right"></view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick-row rise rise-3">
+    <view class="quick-card glass-soft" bindtap="goLibrary">
+      <view class="quick-icon quick-icon-grid">
+        <view class="q-cell"></view>
+        <view class="q-cell"></view>
+        <view class="q-cell"></view>
+        <view class="q-cell"></view>
+      </view>
+      <view class="quick-title">全部图鉴</view>
+      <view class="quick-sub">按类别筛选 · 支持搜索</view>
+    </view>
+    <view class="quick-card quick-card-last glass-soft" bindtap="goMine">
+      <view class="quick-icon quick-icon-time">
+        <view class="q-clock"></view>
+      </view>
+      <view class="quick-title">识别记录</view>
+      <view class="quick-sub">{{history.length ? '最近拍过的都在这里' : '还没有记录'}}</view>
+    </view>
+  </view>
+
+  <!-- 最近识别 -->
+  <block wx:if="{{history.length}}">
+    <view class="section-head rise rise-4">
+      <text class="t-title">最近识别</text>
+      <text class="t-mini" bindtap="goMine">全部 ›</text>
+    </view>
+    <view class="recent glass rise rise-4">
+      <view class="glass-sheen"></view>
+      <view
+        class="recent-item {{index === history.length - 1 ? 'row-end' : ''}}"
+        wx:for="{{history}}"
+        wx:key="id"
+        data-id="{{item.speciesId}}"
+        bindtap="openHistory"
+      >
+        <image class="recent-img" src="{{item.path}}" mode="aspectFill"></image>
+        <view class="recent-info">
+          <view class="recent-name">{{item.name}}</view>
+          <view class="recent-latin">{{item.latin}}</view>
+        </view>
+        <view class="recent-meta">
+          <text class="recent-match">{{item.match}}%</text>
+          <text class="recent-time">{{item.time}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view class="foot-note">
+    <view>识别结果仅供参考，物种确认请结合实物形态与专业图鉴。</view>
+    <view>礁语 ReefLens · v1.0</view>
+  </view>
+
+  <view class="tabbar-space"></view>
+</view>
